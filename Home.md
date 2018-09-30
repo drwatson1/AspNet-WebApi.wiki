@@ -18,3 +18,7 @@ For example:
 If you want more control you can adjust CORS-policy in [App_Start/CorsConfig.cs](AspNet-WebApi/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/CorsConfig.cs).
 
 More information can be found [here](http://benfoster.io/blog/aspnet-webapi-cors).
+## Dependency Injection
+
+[Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection) is a technique 
+This project uses [Autofac](https://autofaccn.readthedocs.io/en/latest/) as [IoC Container](https://martinfowler.com/articles/injection.html)
