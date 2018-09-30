@@ -16,4 +16,5 @@ For example:
 ```
 
 If you want more control you can adjust CORS-policy in [App_Start/CorsConfig.cs](AspNet-WebApi/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/CorsConfig.cs).
- 
+
+More information can be found [here](http://benfoster.io/blog/aspnet-webapi-cors).
