@@ -28,8 +28,12 @@ First, you should configure the container. It can be done in [RegisterServices](
 For example:
 
 ```csharp
-            builder.RegisterType<Services.WebDavFileStore>().As<Services.IFileStore>().SingleInstance();
-            builder.RegisterType<Services.ImageMetadataLoader>().As<Services.IImageMetadataLoader>();
-            builder.RegisterType<Services.ImageRotationService>().AsSelf();
-
+builder.RegisterType<FileStore>().As<IFileStore>().SingleInstance();
+builder.RegisterType<ImageMetadataLoader>().As<IImageMetadataLoader>();
+builder.RegisterType<ImageRotationService>().AsSelf();
 ```
+Second, you typically use registered types and interfaces in constructors of your controllers. One service can use another that way of cause.
+
+You can read more on this in the [official documentation](https://autofaccn.readthedocs.io/en/latest/).
+
+
