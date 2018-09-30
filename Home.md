@@ -34,6 +34,17 @@ builder.RegisterType<ImageRotationService>().AsSelf();
 ```
 Second, you typically use registered types and interfaces in constructors of your controllers. One service can use another that way of cause.
 
-You can read more on this in the [official documentation](https://autofaccn.readthedocs.io/en/latest/).
+```csharp
+IImageMetadataLoader MetadataLoader { get; }
+
+public ProductsController(IImageMetadataLoader metadataLoader)
+{
+    MetadataLoader = metadataLoader ?? throw new ArgumentNullException(nameof(metadataLoader));
+}
+```
+
+`metadataLoader` parameter will be autowired by the container.
+
+You can read more on this in the [official Autofac documentation](https://autofaccn.readthedocs.io/en/latest/).
 
 
