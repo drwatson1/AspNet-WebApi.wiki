@@ -32,7 +32,7 @@ builder.RegisterType<FileStore>().As<IFileStore>().SingleInstance();
 builder.RegisterType<ImageMetadataLoader>().As<IImageMetadataLoader>();
 builder.RegisterType<ImageRotationService>().AsSelf();
 ```
-Second, you typically use registered types and interfaces in constructors of your controllers. One service can use another that way of cause.
+Second, you typically use registered types and interfaces in constructors of your controllers. One service can use another that way of course.
 
 ```csharp
 IImageMetadataLoader MetadataLoader { get; }
