@@ -20,5 +20,16 @@ If you want more control you can adjust CORS-policy in [App_Start/CorsConfig.cs]
 More information can be found [here](http://benfoster.io/blog/aspnet-webapi-cors).
 ## Dependency Injection
 
-[Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection) is a technique 
-This project uses [Autofac](https://autofaccn.readthedocs.io/en/latest/) as [IoC Container](https://martinfowler.com/articles/injection.html)
+[Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection) is a form of [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) that supports the [dependency inversion design principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle).  
+This project uses [Autofac](https://autofaccn.readthedocs.io/en/latest/) as an [IoC Container](https://martinfowler.com/articles/injection.html) but it can be replaced with any other if you will.
+
+First, you should configure the container. It can be done in [RegisterServices](https://github.com/drwatson1/AspNet-WebApi/blob/43f7473eb5a8980c4d082e11a3605f350a2d06bd/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs#L45) method in [App_Start/AutofacConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs) file.
+
+For example:
+
+```csharp
+            builder.RegisterType<Services.WebDavFileStore>().As<Services.IFileStore>().SingleInstance();
+            builder.RegisterType<Services.ImageMetadataLoader>().As<Services.IImageMetadataLoader>();
+            builder.RegisterType<Services.ImageRotationService>().AsSelf();
+
+```
