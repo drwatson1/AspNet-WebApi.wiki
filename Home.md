@@ -34,6 +34,8 @@ builder.RegisterType<ImageRotationService>().AsSelf();
 ```
 Second, you typically use registered types and interfaces in constructors of your controllers. One service can use another that way of course.
 
+For more complex scenarios and examples see the [official documentation](https://autofaccn.readthedocs.io/en/latest/).
+
 ```csharp
 IImageMetadataLoader MetadataLoader { get; }
 
@@ -48,3 +50,9 @@ public ProductsController(IImageMetadataLoader metadataLoader)
 You can read more on this in the [official Autofac documentation](https://autofaccn.readthedocs.io/en/latest/).
 
 ## Automapper
+
+This is an extremely useful library to solve one of the most frequent problem when writing Web-services.
+
+*Quote from the [official site](https://automapper.org/):*
+> AutoMapper is a simple little library built to solve a deceptively complex problem - getting rid of code that mapped one object to another
+
