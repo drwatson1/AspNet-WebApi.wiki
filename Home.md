@@ -47,4 +47,4 @@ public ProductsController(IImageMetadataLoader metadataLoader)
 
 You can read more on this in the [official Autofac documentation](https://autofaccn.readthedocs.io/en/latest/).
 
-
+## Automapper
