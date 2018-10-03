@@ -18,12 +18,13 @@ For example:
 If you want more control you can adjust CORS-policy in [App_Start/CorsConfig.cs](AspNet-WebApi/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/CorsConfig.cs).
 
 More information can be found [here](http://benfoster.io/blog/aspnet-webapi-cors).
+
 ## Dependency Injection
 
 [Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection) is a form of [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) that supports the [dependency inversion design principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle).  
 This project uses [Autofac](https://autofaccn.readthedocs.io/en/latest/) as an [IoC Container](https://martinfowler.com/articles/injection.html) but it can be replaced with any other if you will.
 
-First, you should configure the container. It can be done in [RegisterServices](https://github.com/drwatson1/AspNet-WebApi/blob/43f7473eb5a8980c4d082e11a3605f350a2d06bd/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs#L45) method in [App_Start/AutofacConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs) file.
+First, you should to configure the container. It can be done in [RegisterServices](https://github.com/drwatson1/AspNet-WebApi/blob/43f7473eb5a8980c4d082e11a3605f350a2d06bd/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs#L45) method in [App_Start/AutofacConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs) file.
 
 For example:
 
@@ -32,6 +33,7 @@ builder.RegisterType<FileStore>().As<IFileStore>().SingleInstance();
 builder.RegisterType<ImageMetadataLoader>().As<IImageMetadataLoader>();
 builder.RegisterType<ImageRotationService>().AsSelf();
 ```
+
 Second, you typically use registered types and interfaces in constructors of your controllers. One service can use another that way of course.
 
 For more complex scenarios and examples see the [official documentation](https://autofaccn.readthedocs.io/en/latest/).
@@ -51,8 +53,83 @@ You can read more on this in the [official Autofac documentation](https://autofa
 
 ## Automapper
 
-This is an extremely useful library to solve one of the most frequent problem when writing Web-services.
+When you create a web-service it is a common case to map one object to another. For example, you may want to map entity read from DB to DTO (Data Transmission Object) to return it as a response. You can write your own code to do that mapping or use a ready-made solution.  Automapper is a solution to this problem.
 
 *Quote from the [official site](https://automapper.org/):*
 > AutoMapper is a simple little library built to solve a deceptively complex problem - getting rid of code that mapped one object to another
 
+The detailed information about using it in different cases you can get from an [official documentation](https://automapper.readthedocs.io/en/latest/).
+
+As an additional advantage of using Automapper, you get a segregation of mapping code from using it. Here we will focus on most common cases and some simple examples to give you a starting point.
+
+Automapper is already configured for you and ready to use. It is integrated with Autofac so you can inject mapper to your services or controllers, or you can use Autofac to resolve services in mapping code! Let's see a simple example of how to achieve this.
+
+Let's say you need to return Dto.Product object from some method of your controller, but you have Model.Product in your code. First, we should create a mapping from Model.Product to Dto.Product. This can be done in [Configure](https://github.com/drwatson1/AspNet-WebApi/blob/242dce076ec379b57e6c4934379e6b08bffd5893/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutomapperConfig.cs#L19) method in [App_Start/AutomapperConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutomapperConfig.cs):
+
+```csharp
+public static IMapper Configure(HttpConfiguration config)
+{
+    Action<IMapperConfigurationExpression> mapperConfigurationExp = cfg =>
+    {
+        cfg.ConstructServicesUsing(GetResolver(config));
+
+        // TODO: Create mappings here
+        // For more information see https://github.com/drwatson1/AspNet-WebApi/wiki#automapper
+
+        // New line of code. Detailed configuration skipped for simplicity
+        cfg.CreateMap<Model.Product, Dto.Product>();
+    };
+
+    var mapperConfiguration = new MapperConfiguration(mapperConfigurationExp);
+    Mapper = mapperConfiguration.CreateMapper();
+
+    return Mapper;
+}
+```
+
+Second, use it in our controller:
+
+```csharp
+public class ProductsController: ApiController
+{
+  IMapper Mapper { get; }
+  IProductsRepo Repo { get; }
+
+  public ProductsController(IMapper mapper, IProductsRepo repo)
+  {
+    Mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+    Repo = repo ?? throw new ArgumentNullException(nameof(repo));
+  }
+
+  [HttpGet]
+  Dto.Product Get(int key)
+  {
+    return Mapper.Map<Dto.Product>(Repo.GetById(key))
+  }
+
+  [HttpGet]
+  IEnumerable<Dto.Product> Get()
+  {
+    return Repo.Get(key).Select(Mapper.Map<Dto.Product>);
+  }
+}
+```
+
+Let's see a couple of examples of how to configure mappings:
+
+```csharp
+cfg.CreateMap<Model.Product, Dto.Product>()
+  // Using a custom constructor
+  .ConstructUsing(src => new Dto.Product(src.Id))
+  // Using a custom formatting
+  .ForMember(x => x.Date, o => o.ResolveUsing((src, dest, destMember, context) =>
+    $"{src.Year}-{src.Month:D2}-{src.Day:D2}"))
+  // Calculated value from another fields of original object
+  .ForMember(x => x.Contract, o => o.ResolveUsing((src, dest, destMember, context) =>
+    $"{src.Contract.Number} from {src.Contract.Date}"))
+  .AfterMap((src, dest, ctx) =>
+  {
+    // Resolve service from DI-container
+    dest.SupplierName = c.Options.CreateInstance<ISuppliersRepo>().GetById(src.SupplierId);
+  });
+```
