@@ -102,13 +102,13 @@ public class ProductsController: ApiController
   }
 
   [HttpGet]
-  Dto.Product Get(int key)
+  public Dto.Product Get(int key)
   {
     return Mapper.Map<Dto.Product>(Repo.GetById(key))
   }
 
   [HttpGet]
-  IEnumerable<Dto.Product> Get()
+  public IEnumerable<Dto.Product> Get()
   {
     return Repo.Get(key).Select(Mapper.Map<Dto.Product>);
   }
@@ -133,3 +133,36 @@ cfg.CreateMap<Model.Product, Dto.Product>()
     dest.SupplierName = c.Options.CreateInstance<ISuppliersRepo>().GetById(src.SupplierId);
   });
 ```
+
+## Logging
+
+Each server in a production environment must log information messages and errors. There are many libraries to do this. This project template use [Serilog](https://serilog.net/). You don't need to perform any configuration. All things are configured for you and will work without any additional configuration.
+
+There are two ways to use logger. First, you can inject `ILogger` interface into any controller or service (preferred way), or, second, you can use a global object `Log.Logger`. You should avoid using the global object. Here are the examples:
+
+```csharp
+public class ProductsContoller
+{
+  ILogger Logger { get; }
+
+  public ProductsContoller(ILogger logger)
+  {
+    Logger = logger ?? throw new ArgumentNullException(nameof(logger));
+  }
+
+  [HttpGet]
+  public Dto.Product Get(int key)
+  {
+    Logger.Information("Product with id='{key}' is requested", key);
+    // Other code
+  }
+}
+```
+
+You can use `Error`, `Warning` and so on instead of `Information` in the example above. By default, `Information` is used as a minimum log level, but you can adjust it in [this](https://github.com/drwatson1/AspNet-WebApi/blob/242dce076ec379b57e6c4934379e6b08bffd5893/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Web.config#L19) line in the web.config file.
+
+Log files are created in %AppData%/Logs folder, specific to the current process user. For example, if your server runs by AppService user than the folder will be C:\Users\AppService\AppData\Roaming\Logs. A name of the file is the same as a service main assembly name with '.txt' extension. Log files are rotated each day and the folder stores log files for the last 30 days.
+
+If you want you can change any configuration option in [App_Start/LoggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/LoggerConfig.cs) file.
+
+More information about using and configuring Serilog use can get in the [official documentation](https://serilog.net/).
