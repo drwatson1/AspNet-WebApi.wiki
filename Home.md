@@ -166,3 +166,8 @@ Log files are created in %AppData%/Logs folder, specific to the current process 
 If you want you can change any configuration option in [App_Start/LoggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/LoggerConfig.cs) file.
 
 More information about using and configuring Serilog you can get in the [official documentation](https://serilog.net/).
+
+## Cache control
+
+In most cases, you don't want to allow a browser to cache server responses. We use OWIN middleware to add `cache-control` header to all responses to any of `GET` requests. Middleware is implemented in [Handlers/CacheControlMiddleware.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/CacheControlMiddleware.cs) file. It will be enough for most cases, but you can change it as needed.
+
