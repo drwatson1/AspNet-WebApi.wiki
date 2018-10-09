@@ -171,3 +171,7 @@ More information about using and configuring Serilog you can get in the [officia
 
 In most cases, you don't want to allow a browser to cache server responses. We use OWIN middleware to add `cache-control` header to all responses to any of `GET` requests. Middleware is implemented in [Handlers/CacheControlMiddleware.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/CacheControlMiddleware.cs) file. It will be enough for most cases, but you can change it as needed.
 
+## Unhandled exceptions logging
+
+If something went wrong and a server has crashed, we want to know what happens exactly and where it was. It is extremely helpful to log all unhandled exceptions. We do this by implementing `IExceptionLogger` interface and replacing a default implementation. You can see it in [Handlers/ExceptionLogger.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionLogger.cs) file.
+
