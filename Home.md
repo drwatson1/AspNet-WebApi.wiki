@@ -60,7 +60,7 @@ When you create a web-service it is a common case to map one object to another. 
 
 The detailed information about using it in different cases you can get from an [official documentation](https://automapper.readthedocs.io/en/latest/).
 
-As an additional advantage of using Automapper, you get a segregation of mapping code from using it. Here we will focus on most common cases and some simple examples to give you a starting point.
+As an additional advantage of using Automapper, you get a segregation of mapping code from using it. Here we will focus on the most common cases and some simple examples to give you a starting point.
 
 Automapper is already configured for you and ready to use. It is integrated with Autofac so you can inject mapper to your services or controllers, or you can use Autofac to resolve services in mapping code! Let's see a simple example of how to achieve this.
 
