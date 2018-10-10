@@ -173,5 +173,32 @@ In most cases, you don't want to allow a browser to cache server responses. We u
 
 ## Unhandled exceptions logging
 
-If something went wrong and a server has crashed, we want to know what happens exactly and where it was. It is extremely helpful to log all unhandled exceptions. We do this by implementing `IExceptionLogger` interface and replacing a default implementation. You can see it in [Handlers/ExceptionLogger.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionLogger.cs) file.
+If something went wrong and a server has crashed, we want to know what happens exactly and where it was. It is extremely helpful to log all unhandled exceptions. We do this by implementing `IExceptionLogger` interface and replacing a default implementation. You can see it in [Handlers/ExceptionLogger.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionLogger.cs) file. 
 
+## Unhandled exceptions handler
+
+By default WebApi 2 returns `500 Internal Server error` HTTP status with the exception message and call stack in case of any exceptions. But this is not a recommended way to report errors for REST-services. Typically we want to return 404 status code if requested object not found, 403 if the action is not allowed and so on. We do this by implementing a global request filter. You can find it in [Handlers/ExceptionFilter.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionFilter.cs) file. The idea is simple. We just check whether an exception is one of well-known type and, if so, create and return appropriate HTTP status and response.
+
+Let's see an example:
+
+```csharp
+public override void OnException(HttpActionExecutedContext actionExecutedContext)
+{
+    if (actionExecutedContext.Exception is HttpResponseException)
+    {
+        actionExecutedContext.Response = (actionExecutedContext.Exception as HttpResponseException).Response;
+        return;
+    }
+
+    var responseContent = new ErrorResponse(actionExecutedContext.Exception);
+    var status = HttpStatusCode.InternalServerError;
+    if(actionExecutedContext.Exception is KeyNotFoundException)
+    {
+        status = HttpStatusCode.NotFound;
+    }
+
+    actionExecutedContext.Response = actionExecutedContext.Request.CreateResponse(status, responseContent);
+}
+```
+
+You should define your own exceptions and process them here to get the right HTTP status code.
