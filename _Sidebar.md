@@ -1,0 +1,1 @@
+- [Cross-Origin Resource Sharing (CORS)](https://github.com/drwatson1/AspNet-WebApi/wiki#cross-origin-resource-sharing-cors)
