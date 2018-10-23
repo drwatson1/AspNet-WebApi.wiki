@@ -175,7 +175,7 @@ In most cases, you don't want to allow a browser to cache server responses. We u
 
 If something went wrong and a server has crashed, we want to know what happens exactly and where it was. It is extremely helpful to log all unhandled exceptions. We do this by implementing `IExceptionLogger` interface and replacing a default implementation. You can see it in [Handlers/ExceptionLogger.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionLogger.cs) file.
 
-## Unhandled exceptions handler
+## Unhandled exceptions handling
 
 By default WebApi 2 returns `500 Internal Server error` HTTP status with the exception message and call stack in case of any exceptions. But this is not a recommended way to report errors for REST-services. Typically we want to return 404 status code if requested object not found, 403 if the action is not allowed and so on. We do this by implementing a global request filter. You can find it in [Handlers/ExceptionFilter.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionFilter.cs) file. The idea is simple. We just check whether an exception is one of the well-known types and, if so, create and return appropriate HTTP status and response.
 
@@ -203,9 +203,9 @@ public override void OnException(HttpActionExecutedContext actionExecutedContext
 
 You should define your own exceptions and process them here to get the right HTTP status code.
 
-## Content formatter
+## Content formatting
 
-Formatters are used by WebApi to deserialize requests data and to serialize responses. Generally, we want to use JSON for that, but WebApi uses XML as a default data format. Code in a [App_Start/FormatterConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/FormatterConfig.cs) file removes XmlFormatter and set up some useful options for the JSON formatter.
+Formatters are used by WebApi to deserialize data from request and to serialize responses. Generally, we want to use JSON for that, but WebApi uses XML as a default data format. Code in a [App_Start/FormatterConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/FormatterConfig.cs) file removes XmlFormatter and set up some useful options for the JSON formatter.
 
 ## Using environment variables in configuration options
 
@@ -252,3 +252,44 @@ ENDPOINT_HOST=localhost
 ```
 
 After that the `Settings.Endpoint` property will return `http://localhost:8080` value.
+
+## Documenting API
+
+Documentation is a very useful thing for those who will use your API. But creating the documentation is a somewhat borrowing process. Moreover, once you wrote this documentation you have to publish it somewhere.
+
+[Swagger](https://swagger.io/) is a full and comprehensive solution to that problem. API documentation is one of the features. The full list of them you can find on the official site.
+
+This project template use [Swashbuckle](https://github.com/domaindrivendev/Swashbuckle). "Seamlessly adds a swagger to WebApi projects!" - as written in it's GitHub repo. This library does automatically create an interactive documentation for all controllers' actions and models as an HTML-page that is hosted within your service. You don't need to bother about hosting the documentation anymore. Your service turned self-documenting. You can use standard .Net comments to add more information.
+
+Let's see an example.
+
+In [this line of code](https://github.com/drwatson1/AspNet-WebApi/blob/6d10b3d341386ddf83fa577db7e47ccc1a3a964d/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Controllers/ValuesController.cs#L45) we set action's description:
+
+```csharp
+/// <summary>
+/// Getting complex type value
+/// </summary>
+[HttpGet]
+[Route("GetComplex")]
+public ComplexType GetComplex()
+{
+    return new ComplexType() { Key = "Key", Value = "Value" };
+}
+```
+
+[Here](https://github.com/drwatson1/AspNet-WebApi/blob/6d10b3d341386ddf83fa577db7e47ccc1a3a964d/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Controllers/ValuesController.cs#L12) we are documenting properties of class `ComplexType`:
+
+```csharp
+public class ComplexType
+{
+    /// <summary>
+    /// This is the object's key
+    /// </summary>
+    public string Key { get; set; }
+    // other attributes
+}
+```
+
+To see a result you should run your service and navigate to `http://localhost:5000/swagger/ui/index` in your favorite browser. And magic appears :).
+
+As in other cases, all aspects of Swashbuckle configuration gathered in [App_Start/SwaggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/SwaggerConfig.cs) file.
