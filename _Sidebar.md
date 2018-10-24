@@ -9,3 +9,4 @@
 - [Unhandled exceptions handler](https://github.com/drwatson1/AspNet-WebApi/wiki#unhandled-exceptions-handler)
 - [Content formatter](https://github.com/drwatson1/AspNet-WebApi/wiki#content-formatter)
 - [Using environment variables in configuration options](https://github.com/drwatson1/AspNet-WebApi/wiki#using-environment-variables-in-configuration-options)
+- [Documenting API](https://github.com/drwatson1/AspNet-WebApi/wiki#documenting-api)
