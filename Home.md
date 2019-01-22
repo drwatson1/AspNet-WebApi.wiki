@@ -5,7 +5,7 @@ Welcome to the AspNet-WebApi wiki!
 *Quote from an [MDN article](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)*:
 > Cross-Origin Resource Sharing (CORS) is a mechanism that uses additional HTTP headers to tell a browser to let a web application running at one origin (domain) have permission to access selected resources from a server at a different origin. A web application makes a cross-origin HTTP request when it requests a resource that has a different origin (domain, protocol, and port) than its own origin.
 
-By default, all origins are allowed. You can set up origin by uncommenting [this](https://github.com/drwatson1/AspNet-WebApi/blob/43f7473eb5a8980c4d082e11a3605f350a2d06bd/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Web.config#L21) line in web.config. To specify more than one origin split them by semicolon.
+By default, all origins are allowed. You can set up origin by uncommenting [this](https://github.com/drwatson1/AspNet-WebApi/blob/939b359f1fe911be6199a14c1782df33df3a9fb1/ProjectTemplates/ReferenceProject/Web.config#L21) line in web.config. To specify more than one origin split them by semicolon.
 
 For example:
 
@@ -15,7 +15,7 @@ For example:
   </appSettings>
 ```
 
-If you want more control you can adjust CORS-policy in [App_Start/CorsConfig.cs](AspNet-WebApi/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/CorsConfig.cs).
+If you want more control you can adjust CORS-policy in [App_Start/CorsConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/CorsConfig.cs).
 
 More information can be found [here](http://benfoster.io/blog/aspnet-webapi-cors).
 
@@ -24,7 +24,7 @@ More information can be found [here](http://benfoster.io/blog/aspnet-webapi-cors
 [Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection) is a form of [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) that supports the [dependency inversion design principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle).  
 This project uses [Autofac](https://autofaccn.readthedocs.io/en/latest/) as an [IoC Container](https://martinfowler.com/articles/injection.html) but it can be replaced with any other if you will.
 
-First, you should to configure the container. It can be done in [RegisterServices](https://github.com/drwatson1/AspNet-WebApi/blob/43f7473eb5a8980c4d082e11a3605f350a2d06bd/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs#L45) method in [App_Start/AutofacConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutofacConfig.cs) file.
+First, you should to configure the container. It can be done in [RegisterServices](https://github.com/drwatson1/AspNet-WebApi/blob/939b359f1fe911be6199a14c1782df33df3a9fb1/ProjectTemplates/ReferenceProject/App_Start/AutofacConfig.cs#L45) method in [App_Start/AutofacConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/AutofacConfig.cs) file.
 
 For example:
 
@@ -64,7 +64,7 @@ As an additional advantage of using Automapper, you get a segregation of mapping
 
 Automapper is already configured for you and ready to use. It is integrated with Autofac so you can inject mapper to your services or controllers, or you can use Autofac to resolve services in mapping code! Let's see a simple example of how to achieve this.
 
-Let's say you need to return Dto.Product object from some method of your controller, but you have Model.Product in your code. First, we should create a mapping from Model.Product to Dto.Product. This can be done in [Configure](https://github.com/drwatson1/AspNet-WebApi/blob/242dce076ec379b57e6c4934379e6b08bffd5893/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutomapperConfig.cs#L19) method in [App_Start/AutomapperConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/AutomapperConfig.cs):
+Let's say you need to return Dto.Product object from some method of your controller, but you have Model.Product in your code. First, you should create a mapping from Model.Product to Dto.Product. This can be done in the [Configure](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/AutoMapperConfig.cs#L19) method in [App_Start/AutomapperConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/AutoMapperConfig.cs):
 
 ```csharp
 public static IMapper Configure(HttpConfiguration config)
@@ -87,7 +87,7 @@ public static IMapper Configure(HttpConfiguration config)
 }
 ```
 
-Second, use it in our controller:
+Second, use it in your controller:
 
 ```csharp
 public class ProductsController: ApiController
@@ -159,25 +159,25 @@ public class ProductsContoller
 }
 ```
 
-You can use `Error`, `Warning` and so on instead of `Information` in the example above. By default, `Information` is used as a minimum log level, but you can adjust it in [this](https://github.com/drwatson1/AspNet-WebApi/blob/242dce076ec379b57e6c4934379e6b08bffd5893/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Web.config#L19) line in the web.config file.
+You can use `Error`, `Warning` and so on instead of `Information` in the example above. By default, `Information` is used as a minimum log level, but you can adjust it in [this](https://github.com/drwatson1/AspNet-WebApi/blob/939b359f1fe911be6199a14c1782df33df3a9fb1/ProjectTemplates/ReferenceProject/Web.config#L19) line in the web.config file.
 
 Log files are created in %AppData%/Logs folder, specific to the current process user. For example, if your server runs by AppService user than the folder will be C:\Users\AppService\AppData\Roaming\Logs. A name of the file is the same as a service main assembly name with '.txt' extension. Log files are rotated each day and the folder stores log files for the last 30 days.
 
-If you want you can change any configuration option in [App_Start/LoggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/LoggerConfig.cs) file.
+If you want you can change any configuration option in [App_Start/LoggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/LoggerConfig.cs) file.
 
 More information about using and configuring Serilog you can get in the [official documentation](https://serilog.net/).
 
 ## Cache control
 
-In most cases, you don't want to allow a browser to cache server responses. We use OWIN middleware to add `cache-control` header to all responses to any of `GET` requests. Middleware is implemented in [Handlers/CacheControlMiddleware.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/CacheControlMiddleware.cs) file. It will be enough for most cases, but you can change it as needed.
+In most cases, you don't want to allow a browser to cache server responses. We use OWIN middleware to add `cache-control` header to all responses to any of `GET` requests. Middleware is implemented in [Handlers/CacheControlMiddleware.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Handlers/CacheControlMiddleware.cs) file. It will be enough for most cases, but you can change it as needed.
 
 ## Unhandled exceptions logging
 
-If something went wrong and a server has crashed, we want to know what happens exactly and where it was. It is extremely helpful to log all unhandled exceptions. We do this by implementing `IExceptionLogger` interface and replacing a default implementation. You can see it in [Handlers/ExceptionLogger.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionLogger.cs) file.
+If something went wrong and a server has crashed, we want to know what happens exactly and where it was. It is extremely helpful to log all unhandled exceptions. We do this by implementing `IExceptionLogger` interface and replacing a default implementation. You can see it in [Handlers/ExceptionLogger.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Handlers/ExceptionLogger.cs) file.
 
 ## Unhandled exceptions handling
 
-By default WebApi 2 returns `500 Internal Server error` HTTP status with the exception message and call stack in case of any exceptions. But this is not a recommended way to report errors for REST-services. Typically we want to return 404 status code if requested object not found, 403 if the action is not allowed and so on. We do this by implementing a global request filter. You can find it in [Handlers/ExceptionFilter.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Handlers/ExceptionFilter.cs) file. The idea is simple. We just check whether an exception is one of the well-known types and, if so, create and return appropriate HTTP status and response.
+By default WebApi 2 returns `500 Internal Server error` HTTP status with the exception message and call stack in case of any exceptions. But this is not a recommended way to report errors for REST-services. Typically we want to return 401 status code if requested object not found, 403 if the action is not allowed and so on. We do this by implementing a global request filter. You can find it in [Handlers/ExceptionFilter.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Handlers/ExceptionFilter.cs) file. The idea is simple. We just check whether an exception is one of the well-known types and, if so, create and return appropriate HTTP status and response.
 
 Let's see an example:
 
@@ -205,17 +205,17 @@ You should define your own exceptions and process them here to get the right HTT
 
 ## Content formatting
 
-Formatters are used by WebApi to deserialize data from request and to serialize responses. Generally, we want to use JSON for that, but WebApi uses XML as a default data format. Code in a [App_Start/FormatterConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/FormatterConfig.cs) file removes XmlFormatter and set up some useful options for the JSON formatter.
+Formatters are used by WebApi to deserialize data from request and to serialize responses. Generally, we want to use JSON for that, but WebApi uses XML as a default data format. Code in a [App_Start/FormatterConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/FormatterConfig.cs) file removes XmlFormatter and set up some useful options for the JSON formatter.
 
 ## Using environment variables in configuration options
 
 "Build once - deploy anywhere" is a very useful principle that gives us the ability to easily deploy an app to any environment. Environment variables are a recommended way to store any config options that can vary from one environment to another. If you want to know more about this you can learn [12 Factor Apps Methodology](https://12factor.net/config).
 
-Standard ConfigurationManager class does not expand environment variables that can be used in configuration options, so we need a wrapper to do this manually. A file [Settings.cs](https://github.com/drwatson1/AspNet-WebApi/blob/242dce076ec379b57e6c4934379e6b08bffd5893/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Settings.cs#L13) contains helper methods and example settings that can use environment variables.
+Standard ConfigurationManager class does not expand environment variables that can be used in configuration options, so we need a wrapper to do this manually. A file [Settings.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Settings.cs) contains helper methods and example settings that can use environment variables.
 
 Let's see an example.
 
-First, let's add some config option to [web.config](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Web.config) and use env var in it:
+First, let's add some config option to [web.config](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Web.config) and use env var in it:
 
 ```xml
 <appSettings>
@@ -223,7 +223,7 @@ First, let's add some config option to [web.config](https://github.com/drwatson1
 </appSettings>
 ```
 
-Second, we should create a new property in class [Settings](https://github.com/drwatson1/AspNet-WebApi/blob/242dce076ec379b57e6c4934379e6b08bffd5893/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Settings.cs#L13).
+Second, we should create a new property in class [Settings](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Settings.cs#L13).
 
 ```csharp
 public static class Settings
@@ -238,12 +238,12 @@ public static class Settings
 }
 ```
 
-And of cause, we should add `Constants.Settings.Endpoint` constant in our [Constants.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Constants.cs).
+And of cause, we should add `Constants.Settings.Endpoint` constant in our [Constants.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Constants.cs).
 
 Ok, now we are able to set up any options in environment variables but is there "the right" way to set env vars up? Of cause, we can set them up on OS-level and all will work fine. But it is not an only way to do this. In Unix-world, the dot-env files (.env) are a convenient way to set up environment variables.
 Luckily, we can use [DotNetEnv](https://github.com/tonerdo/dotnet-env) NuGet-package to do the same thing on Windows.
 
-All that we needed is to create a file with `.env` name and put it besides the `web.config` of our app. All configurations are already done in [Startup.cs](https://github.com/drwatson1/AspNet-WebApi/blob/242dce076ec379b57e6c4934379e6b08bffd5893/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Startup.cs#L18) file.
+All that we needed is to create a file with `.env` name and put it besides the `web.config` of our app. All configurations are already done in [Startup.cs](https://github.com/drwatson1/AspNet-WebApi/blob/939b359f1fe911be6199a14c1782df33df3a9fb1/ProjectTemplates/ReferenceProject/Startup.cs#L19) file.
 
 So, let's create this file and add our variable from the example above:
 
@@ -263,7 +263,7 @@ This project template use [Swashbuckle](https://github.com/domaindrivendev/Swash
 
 Let's see an example.
 
-In [this line of code](https://github.com/drwatson1/AspNet-WebApi/blob/6d10b3d341386ddf83fa577db7e47ccc1a3a964d/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Controllers/ValuesController.cs#L45) we set action's description:
+In [this line of code](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Controllers/ValuesController.cs#L45) we set action's description:
 
 ```csharp
 /// <summary>
@@ -277,7 +277,7 @@ public ComplexType GetComplex()
 }
 ```
 
-[Here](https://github.com/drwatson1/AspNet-WebApi/blob/6d10b3d341386ddf83fa577db7e47ccc1a3a964d/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/Controllers/ValuesController.cs#L12) we are documenting properties of class `ComplexType`:
+[Here](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/Controllers/ValuesController.cs#L12) we are documenting properties of class `ComplexType`:
 
 ```csharp
 public class ComplexType
@@ -292,4 +292,4 @@ public class ComplexType
 
 To see a result you should run your service and navigate to `http://localhost:5000/swagger/ui/index` in your favorite browser. And magic appears :).
 
-As in other cases, all aspects of Swashbuckle configuration gathered in [App_Start/SwaggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/AspNet.WebApi/ReferenceProject/ReferenceProject/App_Start/SwaggerConfig.cs) file.
+As in other cases, all aspects of Swashbuckle configuration gathered in [App_Start/SwaggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/SwaggerConfig.cs) file.
