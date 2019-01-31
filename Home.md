@@ -1,4 +1,6 @@
-Welcome to the AspNet-WebApi wiki!
+## Using PackageReference instead of package.config
+
+The project uses PackageReference instead of package.config file. Using the PackageReference has some [advantages](https://docs.microsoft.com/en-us/nuget/reference/migrate-packages-config-to-package-reference#benefits-of-using-packagereference) as well as some [compatibility issues](https://docs.microsoft.com/en-us/nuget/reference/migrate-packages-config-to-package-reference#package-compatibility-issues), so be aware of that. For example, if you install an EntityFramework you should add configutation in "web.config" manually (see [below](https://github.com/drwatson1/AspNet-WebApi/wiki#using-entityframework)).
 
 ## Cross-Origin Resource Sharing (CORS)
 
@@ -293,3 +295,29 @@ public class ComplexType
 To see a result you should run your service and navigate to `http://localhost:5000/swagger/ui/index` in your favorite browser. And magic appears :).
 
 As in other cases, all aspects of Swashbuckle configuration gathered in [App_Start/SwaggerConfig.cs](https://github.com/drwatson1/AspNet-WebApi/blob/master/ProjectTemplates/ReferenceProject/App_Start/SwaggerConfig.cs) file.
+
+## Using EntityFramework
+
+Because the project uses [PackageReference](https://docs.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files) instead of packages.config when you add a reference to an EntityFramework NuGet-package, the "web.config" file is not modified. So you need to add [EF configuration](http://go.microsoft.com/fwlink/?LinkID=237468) manually. Here is an example:
+
+```xml
+  <configSections>
+    <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+  </configSections>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.LocalDbConnectionFactory, EntityFramework">
+      <parameters>
+        <parameter value="mssqllocaldb" />
+      </parameters>
+    </defaultConnectionFactory>
+    <providers>
+      <provider invariantName="System.Data.SqlClient" type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer" />
+    </providers>
+  </entityFramework>
+  <connectionStrings>
+    <add name="MyContext" providerName="System.Data.SqlClient" connectionString="data source=(localdb)\MyDb;initial catalog=MyDb;;Integrated Security=True" />
+  </connectionStrings>
+```
+The reason of that is described in [official documentation](https://docs.microsoft.com/en-us/nuget/reference/migrate-packages-config-to-package-reference#package-compatibility-issues):
+
+> With PackageReference, install.ps1 and uninstall.ps1 PowerShell scripts are not executed while installing or uninstalling a package.
