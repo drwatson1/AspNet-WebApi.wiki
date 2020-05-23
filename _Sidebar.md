@@ -1,7 +1,7 @@
 **Content**
 
 - [Getting Started](https://github.com/drwatson1/AspNet-WebApi/wiki#getting-started)
-- [Using PackageReference instead of package.config](https://github.com/drwatson1/AspNet-WebApi/wiki#using-packagereference-instead-of-package.config)
+- [Using PackageReference instead of package.config](https://github.com/drwatson1/AspNet-WebApi/wiki#using-packagereference-instead-of-packageconfig)
 - [Cross-Origin Resource Sharing (CORS)](https://github.com/drwatson1/AspNet-WebApi/wiki#cross-origin-resource-sharing-cors)
 - [Dependency Injection](https://github.com/drwatson1/AspNet-WebApi/wiki#dependency-injection)
 - [Automapper](https://github.com/drwatson1/AspNet-WebApi/wiki#automapper)
