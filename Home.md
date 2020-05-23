@@ -1,3 +1,18 @@
+## Getting started
+
+The template uses the 4.7.1 version of .Net Framework, so you should have it installed.
+
+1. Install the extension from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=sergey-tregub.asp-net-web-api-owin-template) or download and install the latest version from the [GitHub](https://github.com/drwatson1/AspNet-WebApi/releases). Also, you can install it from Visual Studio. To do so click on "Tools/Extensions and Updates..." menu item, then select "Online/Visual Studio Marketplace/Templates" on the left pane, search for "ASP.Net WebAPI Application Project Template," select it and click "Download" button.
+1. Restart Visual Studio
+1. Click on "File/New Project..." menu item
+1. Type "webapi" on the right pane
+1. Select "APS.Net WebAPI Application With OWIN" and click OK button.
+1. Run the service
+1. Open a browser and navigate to http://localhost:5000/swagger/ui/index to see API documentation
+1. Play around with the API
+
+Visit project [Wiki pages](https://github.com/drwatson1/AspNet-WebApi/wiki) to learn more about the template.
+
 ## Using PackageReference instead of package.config
 
 The project uses PackageReference instead of package.config file. Using the PackageReference has some [advantages](https://docs.microsoft.com/en-us/nuget/reference/migrate-packages-config-to-package-reference#benefits-of-using-packagereference) as well as some [compatibility issues](https://docs.microsoft.com/en-us/nuget/reference/migrate-packages-config-to-package-reference#package-compatibility-issues), so be aware of that. For example, if you install an EntityFramework you should add configutation in "web.config" manually (see [below](https://github.com/drwatson1/AspNet-WebApi/wiki#using-entityframework)).
